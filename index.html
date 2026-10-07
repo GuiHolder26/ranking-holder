@@ -109,6 +109,52 @@
   .rewards-banner{ display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
   .reward-pill{ display:flex; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 20px; font-size:15px; color:var(--text); }
   .reward-pill b{ color:var(--gold); }
+  /* ================= Slides de ALTERNATIVAS (produtos) ================= */
+  .slide.alt-slide{ padding:0; }
+  .alt{ position:absolute; inset:0; font-size:min(1vw,1.778vh); display:flex; flex-direction:column; padding:2.4em 3em 3.4em;
+    background:radial-gradient(120% 90% at 0% 0%,#14211F 0%,var(--bg) 55%);
+    --s-pronto:#33C6B0; --s-vaga:#6EA8FE; --s-maior:#E3B341; --s-obra:#E8845C; --s-promo:#E46A9C; --s-metro:#A88BFA; --s-barato:#7FD17F; }
+  .alt header{ display:flex; align-items:flex-end; justify-content:space-between; gap:2.5em; }
+  .alt .kicker{ font-family:'Oswald',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-size:1.2em; }
+  .alt h1{ font-family:'Oswald',sans-serif; font-weight:700; margin:.15em 0 0; font-size:3.3em; line-height:1.05; text-transform:uppercase; }
+  .alt h1 span{ color:var(--gold); }
+  .alt .base{ background:var(--panel); border:1px solid var(--line); border-left:.35em solid var(--gold); border-radius:1em; padding:1em 1.4em; width:34em; flex:none; }
+  .alt .base small{ display:block; color:var(--text-dim); text-transform:uppercase; letter-spacing:.12em; font-size:.8em; margin-bottom:.3em; }
+  .alt .base b{ font-family:'Oswald',sans-serif; font-size:1.5em; letter-spacing:.02em; text-transform:uppercase; }
+  .alt .base p{ margin:.3em 0 0; color:var(--text-dim); font-size:1em; line-height:1.35; }
+  .alt .base .dest{ margin-top:.5em; color:var(--teal); font-weight:600; font-size:.95em; }
+  .alt .cards{ flex:1; display:grid; gap:1.3em; margin-top:1.8em; min-height:0; }
+  .alt .card{ background:var(--panel); border:1px solid var(--line); border-radius:1.1em; overflow:hidden; display:flex; flex-direction:column; position:relative; padding:1.3em 1.5em 1.2em; min-height:0; }
+  .alt .card::before{ content:""; position:absolute; inset:0 0 auto 0; height:.35em; background:var(--accent); }
+  .alt .selos{ display:flex; gap:.5em; flex-wrap:wrap; }
+  .alt .selo{ background:var(--c); color:#0E1416; font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.07em; font-size:.95em; padding:.3em .7em; border-radius:.35em; }
+  .alt .nome{ font-family:'Oswald',sans-serif; font-size:1.85em; font-weight:600; line-height:1.1; text-transform:uppercase; margin-top:.55em; }
+  .alt .local{ color:var(--text-dim); font-size:1em; margin-top:.2em; }
+  .alt ul{ list-style:none; padding:0; margin:.8em 0 0; display:grid; gap:.35em; font-size:1.05em; line-height:1.3; }
+  .alt li{ display:flex; gap:.55em; }
+  .alt li i{ font-style:normal; color:var(--accent); flex:none; }
+  .alt .preco{ margin-top:auto; padding-top:.8em; border-top:1px solid var(--line); display:flex; align-items:flex-end; justify-content:space-between; gap:1em; }
+  .alt .preco small{ display:block; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-size:.75em; }
+  .alt .preco b{ display:block; font-family:'Oswald',sans-serif; font-size:2.2em; color:var(--gold); line-height:1.1; white-space:nowrap; }
+  .alt .tag{ background:var(--teal-dim); color:var(--teal); font-weight:600; font-size:.9em; padding:.35em .7em; border-radius:.4em; text-align:right; max-width:60%; }
+  .alt .dense .card{ padding:1em 1.3em 1em; }
+  .alt .dense .nome{ font-size:1.6em; margin-top:.45em; }
+  .alt .dense ul{ font-size:.98em; margin-top:.6em; }
+  .alt .dense .preco b{ font-size:1.9em; }
+  .alt .roomy .card{ font-size:1.35em; padding:1.4em 1.6em 1.3em; }
+  .alt .roomy ul{ gap:.55em; }
+  .alt .preco b.consultar, .alt .dense .preco b.consultar{ font-size:1.35em; color:var(--text-dim); }
+  .alt .solo .card{ flex-direction:row; gap:3em; align-items:stretch; padding:2em 2.4em; }
+  .alt .solo .card .col{ display:flex; flex-direction:column; flex:1; }
+  .alt .solo .nome{ font-size:2.8em; }
+  .alt .solo ul{ font-size:1.3em; }
+  .alt .solo .preco{ flex-direction:column; align-items:flex-start; border-top:none; border-left:1px solid var(--line); padding:0 0 0 2.4em; margin:0; justify-content:center; flex:none; width:30%; }
+  .alt .solo .preco b{ font-size:3.4em; }
+  .alt .solo .tag{ max-width:none; text-align:left; font-size:1.1em; margin-top:1em; }
+  .alt .drive{ margin-top:1.3em; border:1px dashed var(--line); border-radius:1em; padding:1em 1.4em; color:var(--text-dim); font-size:1.1em; }
+  .alt .drive b{ color:var(--text); }
+  .alt .rodape{ position:absolute; left:3em; right:3em; bottom:1.2em; display:flex; justify-content:space-between; color:var(--text-dim); font-size:1em; }
+  .alt .rodape .marca{ font-family:'Oswald',sans-serif; letter-spacing:.25em; color:var(--text); }
 </style>
 </head>
 <body>
@@ -613,6 +659,189 @@ function renderSlideAnualEmpresa(){
     </div>`;
 }
 
+// ================= Slides de ALTERNATIVAS (produtos) =================
+// Lê a aba de projetos e monta 1 slide por produto principal (construtora HOLOS/HOLLOS).
+// As linhas abaixo de cada produto principal, até o próximo, viram as alternativas.
+// Fonte 1 (preferida): aba "PRODUTOS" da planilha do ranking (cópia via IMPORTRANGE).
+// Fonte 2: aba PROJETOS EM GERAL da planilha HOLDER IMOVEIS (precisa estar compartilhada "qualquer pessoa com o link").
+// (o Google devolve a 1ª aba quando o nome não existe, por isso cada fonte só vale se tiver o cabeçalho Projeto/Construtora)
+const ALT_SOURCES = [
+  ...['Produtos ','Produtos','PRODUTOS','PRODUTOS ','ALTERNATIVAS'].map(n=>({ id: SHEET_ID, q: 'sheet=' + encodeURIComponent(n) })),
+  { id: '1-92VScK_t-xGuNWWVLjytf_VYEvr2YqNSTlmQ8AiSqk', q: 'gid=356930507' }
+];
+const ALT_MAX_CARDS = 6;
+let ALT_SLIDES = [];
+const ALT_SELOS = {
+  pronto:['Pronto p/ morar','--s-pronto'], entrega:['Entrega ','--s-obra'], obras:['Em obras','--s-obra'],
+  vaga:['Com vaga','--s-vaga'], vagalivre:['Vaga livre','--s-vaga'], metro:['Perto do metrô','--s-metro'],
+  maior:['Metragem maior','--s-maior'], promo:['Desconto','--s-promo'], doc:['Doc grátis','--s-promo'], barato:['Mais em conta','--s-barato']
+};
+const SELO_ALIASES = { 'PRONTO':'pronto','PRONTO P MORAR':'pronto','PRONTO PARA MORAR':'pronto','COM VAGA':'vaga','VAGA':'vaga','VAGA LIVRE':'vagalivre',
+  'METRO':'metro','PERTO DO METRO':'metro','METRAGEM MAIOR':'maior','MAIOR':'maior','DESCONTO':'promo','PROMOCAO':'promo','DOC GRATIS':'doc',
+  'EM OBRAS':'obras','OBRA AVANCADA':'entrega','ENTREGA':'entrega','MAIS EM CONTA':'barato','MAIS BARATO':'barato' };
+
+function altEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function altLines(s){ return String(s||'').split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean); }
+function loadAltJsonp(src){
+  return new Promise((resolve, reject)=>{
+    const cb = 'altCb_' + Date.now() + Math.floor(Math.random()*1000);
+    const t = setTimeout(()=>{ done(); reject(new Error('timeout')); }, 12000);
+    const s = document.createElement('script');
+    function done(){ clearTimeout(t); delete window[cb]; if(s.parentNode) s.parentNode.removeChild(s); }
+    window[cb] = r=>{ done(); r && r.status==='ok' ? resolve(r) : reject(new Error('sheet')); };
+    s.src = `https://docs.google.com/spreadsheets/d/${src.id}/gviz/tq?${src.q}&headers=0&tqx=out:jsonp;responseHandler:${cb}&_=${Date.now()}`;
+    s.onerror = ()=>{ done(); reject(new Error('script')); };
+    document.body.appendChild(s);
+  });
+}
+// preços: "241mil", "R$ 230 mil", "289.000,00", "R$ 318.500,00" -> menor valor em reais
+function altPrecos(txt){
+  const vals = [];
+  const t = String(txt||'');
+  t.replace(/(\d{2,3}(?:[.,]\d{1,3})?)\s*mil\b/gi, (m,n)=>{ vals.push(parseFloat(n.replace(',','.'))*1000); return m; });
+  t.replace(/(\d{2,3})\.(\d{3})(?:,\d{2})?(?!\s*m)/g, (m,a,b)=>{ vals.push(parseInt(a+b,10)); return m; });
+  return vals.filter(v=> v>=80000 && v<=5000000);
+}
+function altMoney(v){
+  if(!v) return null;
+  const mil = v/1000;
+  return 'R$ ' + (Number.isInteger(mil) ? mil : mil.toFixed(1).replace('.',',')) + ' mil';
+}
+function altMaxM2(txt){
+  let max = 0;
+  String(txt||'').replace(/(\d{2,3})(?:[.,]\d+)?\s*(?:m\s*²|m2\b|m(?![a-zà-ú])|²)/gi, (m,n)=>{ const v=parseInt(n,10); if(v<=300) max=Math.max(max,v); return m; });
+  return max;
+}
+function altEntrega(fluxo){
+  const f = String(fluxo||'');
+  if(/\bpronto\b/i.test(f)) return { texto:'Pronto', ano:0, pronto:true };
+  const m = f.match(/entrega[^\n]*/i);
+  if(!m || /drive/i.test(m[0])) return null;
+  let linha = m[0].replace(/\s+/g,' ').trim();
+  let ano = 0;
+  const a4 = linha.match(/20\d{2}/); if(a4) ano = parseInt(a4[0],10);
+  else { const a2 = linha.match(/\/(\d{2})\b|\b(\d{2})\s*$/); if(a2) ano = 2000+parseInt(a2[1]||a2[2],10); }
+  linha = linha.replace(/^entrega\s*(para|prevista|em)?\s*/i,'Entrega ').replace(/\s+em obras.*$/i,'');
+  return { texto: linha.charAt(0).toUpperCase()+linha.slice(1).toLowerCase(), ano, pronto:false };
+}
+function altSelos(p, mainMinPreco){
+  const out = [];
+  const add = k=>{ if(!out.includes(k)) out.push(k); };
+  if(p.seloManual){
+    p.seloManual.split(/[,;/]/).map(normKey).forEach(s=>{ const k = SELO_ALIASES[s]; if(k) add(k); });
+    if(out.length) return out.slice(0,2);
+  }
+  const anoAtual = new Date().getFullYear();
+  if(p.entrega && p.entrega.pronto) add('pronto');
+  else if(p.entrega && p.entrega.ano && p.entrega.ano <= anoAtual+1) add('entrega');
+  if(/vaga livre/i.test(p.vagaTxt+' '+p.valor)) add('vagalivre');
+  else if(/^\s*sim/i.test(p.vagaTxt) || /com vaga/i.test(p.valor)) add('vaga');
+  const loc = p.endereco + ' ' + p.bairro;
+  if(/metr[oô]|esta[cç][aã]o/i.test(loc) && /\b\d{2,3}\s*m\b|ao lado|minutos|min\b/i.test(loc)) add('metro');
+  if(p.maxM2 >= 50) add('maior');
+  if(/desconto/i.test(p.destaque)) add('promo');
+  if(/doc\s*gr[aá]tis/i.test(p.destaque)) add('doc');
+  if(p.minPreco && mainMinPreco && p.minPreco < mainMinPreco) add('barato');
+  if(!out.length && /em obras/i.test(p.fluxo+' '+p.destaque+' '+p.endereco)) add('obras');
+  return out.slice(0,2);
+}
+function altItens(p){
+  const skip = /^(plantas dispon|metragens?$|diferencial)/i;
+  const itens = altLines(p.valor).filter(l=>!skip.test(l)).map(l=> l.replace(/\s*a\s*partir\s*de\s*/i,' a partir de ').replace(/\s+/g,' '));
+  const out = itens.slice(0, 3);
+  if(p.entrega && !p.entrega.pronto && out.length < 4) out.push(p.entrega.texto);
+  if(out.length < 3){
+    const pg = altLines(p.fluxo).filter(l=>/^ato|p[oó]s|mensa|obras?$/i.test(l) && !/entrega/i.test(l)).slice(0,3);
+    if(pg.length) out.push(pg.join(' · ').replace(/,00\b/g,''));
+  }
+  return out.slice(0,4);
+}
+function altLocal(p){
+  const ref = altLines(p.endereco + '\n' + p.bairro).find(l=>/metr[oô]|esta[cç][aã]o|parque|ao lado|prox/i.test(l));
+  const bairro = altLines(p.bairro)[0] || '';
+  let r = ref ? ref.replace(/^[a-z]/,c=>c.toUpperCase()) : bairro;
+  if(r.length > 48) r = r.slice(0,46).trim() + '…';
+  return [altLines(p.construtora)[0], r].filter(Boolean).join(' · ');
+}
+function altTag(p){
+  const linhas = altLines(p.destaque).filter(l=>!/^em obras$/i.test(l));
+  const l = linhas.find(x=>/desconto|gr[aá]tis|cheque|b[oô]nus|promo/i.test(x)) || linhas[0];
+  if(!l) return '';
+  return l.length > 48 ? l.slice(0,46).trim()+'…' : l;
+}
+async function fetchAlternativas(){
+  let rows = null, hIdx = -1;
+  for(const src of ALT_SOURCES){
+    try{
+      const r = await loadAltJsonp(src);
+      const rs = (r.table && r.table.rows || []).map(x=> (x.c||[]).map(c=> c ? String(c.v!=null ? c.v : (c.f||'')) : ''));
+      const h = rs.findIndex(x=> normKey(x[0])==='PROJETO' && /CONSTRUTORA/.test(normKey(x[1])));
+      if(h >= 0){ rows = rs; hIdx = h; break; }
+    }catch(e){}
+  }
+  if(!rows) return; // mantém os slides da última leitura boa
+  const head = rows[hIdx].map(normKey);
+  const col = (re, def)=>{ const i = head.findIndex(h=>re.test(h)); return i>=0 ? i : def; };
+  const C = { projeto:0, construtora:1, endereco:col(/ENDERECO/,2), bairro:col(/BAIRRO/,3), valor:col(/VALOR/,4), vaga:col(/VAGA/,5),
+              fluxo:col(/FLUXO|ENTREGA/,7), destaque:col(/DESTAQUE/,10), selo:col(/^SELO/,-1) };
+  const slides = [];
+  let atual = null;
+  rows.slice(hIdx+1).forEach(r=>{
+    const get = k=> C[k]>=0 ? (r[C[k]]||'') : '';
+    const nome = altLines(get('projeto')).join(' / ');
+    const construtora = get('construtora');
+    if(!nome || /^divers[oa]s?$/i.test(altLines(get('bairro'))[0]||'') || /SITES PARA/i.test(nome)) return;
+    const p = { nome, construtora, endereco:get('endereco'), bairro:get('bairro'), valor:get('valor'), vagaTxt:get('vaga'),
+                fluxo:get('fluxo'), destaque:get('destaque'), seloManual:get('selo') };
+    p.precos = altPrecos(p.valor); p.minPreco = p.precos.length ? Math.min(...p.precos) : null;
+    p.maxM2 = altMaxM2(p.valor); p.entrega = altEntrega(p.fluxo);
+    if(/HOL+OS/i.test(construtora)){ atual = { principal:p, alts:[] }; slides.push(atual); }
+    else if(atual && atual.alts.length < ALT_MAX_CARDS){ atual.alts.push(p); }
+  });
+  ALT_SLIDES = slides.filter(s=> s.alts.length);
+}
+function altResumo(p){
+  const linha1 = altLines(p.valor)[0] || '';
+  const partes = [];
+  const m = linha1.match(/^(\d\s*dorms?)/i);
+  if(p.minPreco) partes.push((m ? m[1].toLowerCase().replace(/dorms?/,'dorm')+' ' : '') + 'a partir de ' + altMoney(p.minPreco));
+  if(/^\s*n[aã]o/i.test(p.vagaTxt)) partes.push('sem vaga'); else if(/^\s*sim/i.test(p.vagaTxt)) partes.push('com vaga');
+  if(p.entrega) partes.push(p.entrega.texto.toLowerCase());
+  return partes.join(' · ');
+}
+function altCard(a, solo, mainMin){
+  const selos = altSelos(a, mainMin);
+  const accent = selos.length ? `var(${ALT_SELOS[selos[0]][1]})` : 'var(--teal)';
+  const selosHtml = selos.map(k=>{
+    const [label, cor] = ALT_SELOS[k];
+    const txt = k==='entrega' ? 'Entrega ' + (a.entrega && a.entrega.ano ? a.entrega.ano : '') : label;
+    return `<span class="selo" style="--c:var(${cor})">${altEsc(txt)}</span>`;
+  }).join('');
+  const itens = altItens(a).map(t=>`<li><i>▪</i>${altEsc(t)}</li>`).join('');
+  const preco = a.minPreco ? `<div><small>A partir de</small><b>${altEsc(altMoney(a.minPreco))}</b></div>` : `<div><small>Valores</small><b class="consultar">Consultar tabela</b></div>`;
+  const tagTxt = altTag(a); const tag = tagTxt ? `<span class="tag">${altEsc(tagTxt)}</span>` : '';
+  const topo = `<div class="selos">${selosHtml}</div><div class="nome">${altEsc(a.nome)}</div><div class="local">${altEsc(altLocal(a))}</div><ul>${itens}</ul>`;
+  return solo ? `<article class="card" style="--accent:${accent}"><div class="col">${topo}</div><div class="preco">${preco}${tag}</div></article>`
+              : `<article class="card" style="--accent:${accent}">${topo}<div class="preco">${preco}${tag}</div></article>`;
+}
+function renderAltSlide(s){
+  const n = s.alts.length, p = s.principal;
+  const cols = n<=4 ? n : 3, rows = n<=4 ? 1 : 2;
+  const cls = n===1 ? 'solo' : (n>=5 ? 'dense' : (n<=3 ? 'roomy' : ''));
+  const dest = altTag(p);
+  return `<div class="alt">
+    <header>
+      <div><div class="kicker">Alternativas para apresentar</div><h1>Cliente não fechou o <span>${altEsc(p.nome)}?</span></h1></div>
+      <div class="base"><small>Produto principal</small><b>${altEsc(p.nome)}</b><p>${altEsc(altResumo(p))}</p>${dest?`<div class="dest">★ ${altEsc(dest)}</div>`:''}</div>
+    </header>
+    <section class="cards ${cls}" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},${n===1?'auto':'1fr'});${n===1?'flex:none':''}">
+      ${s.alts.map(a=>altCard(a, n===1, p.minPreco)).join('')}
+    </section>
+    ${n===1?`<div class="drive"><b>Mais opções na região:</b> Drive das construtoras · linha "Diversos" da planilha</div>`:''}
+    <div class="rodape"><span class="marca">HOLDER IMÓVEIS</span><span>Book e tabela: Drive · planilha PROJETOS EM GERAL</span></div>
+  </div>`;
+}
+
 function renderAll(){
   const slides = [
     renderSlide1(),
@@ -623,13 +852,16 @@ function renderAll(){
     renderSlideMeta3(),
     renderSlideAnualEmpresa()
   ];
+  const altStart = slides.length;
+  (ALT_SLIDES||[]).forEach(s=>{ try{ slides.push(renderAltSlide(s)); }catch(e){} });
+  if(currentSlide >= slides.length) currentSlide = 0;
   const display = document.getElementById('display');
-  display.innerHTML = slides.map((html,i)=>`<div class="slide ${i===currentSlide?'active':''}" data-i="${i}">${html}</div>`).join('');
+  display.innerHTML = slides.map((html,i)=>`<div class="slide ${i>=altStart?'alt-slide':''} ${i===currentSlide?'active':''}" data-i="${i}">${html}</div>`).join('');
   const dots = document.getElementById('dots');
   dots.innerHTML = slides.map((_,i)=>`<div class="dot ${i===currentSlide?'active':''}"></div>`).join('');
 }
 function nextSlide(){
-  currentSlide = (currentSlide+1) % SLIDE_COUNT;
+  currentSlide = (currentSlide+1) % (document.querySelectorAll('.slide').length || SLIDE_COUNT);
   document.querySelectorAll('.slide').forEach(s=> s.classList.toggle('active', +s.dataset.i === currentSlide));
   document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===currentSlide));
 }
@@ -671,7 +903,7 @@ document.getElementById('saveBtn').onclick = async ()=>{
   applyMusicConfig();
 };
 
-async function refresh(){ loadConfig(); await fetchSheetConfig(); await fetchAndProcess(); renderAll(); }
+async function refresh(){ loadConfig(); await fetchSheetConfig(); await fetchAndProcess(); try{ await fetchAlternativas(); }catch(e){} renderAll(); }
 
 (async function(){
   loadConfig();
