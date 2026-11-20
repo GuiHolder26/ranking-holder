@@ -246,6 +246,14 @@ let DESAFIO_INICIO_MES = null; // mês da 1ª venda depois da marcação "VENDAS
 function isHolderMarker(v){ return typeof v === "string" && /VENDAS DA HOLDER|DAQUI PARA BAIXO/i.test(v); }
 function desafioInicioLabel(){ return mesTitle(DESAFIO_INICIO_MES || CONFIG.desafioMes || "OUTUBRO"); }
 let MES_COL_KEY = "MÊS"; // resolvido dinamicamente a cada busca (a planilha usa um cabeçalho tipo "VENDAS HOLDER 2026 MÊS")
+let NOME_COL_KEY = "NOME"; // coluna do nome do cliente, também resolvida a cada busca
+// Nome do cliente entre aspas na planilha (ex: "Juliana Queiroz") = venda NÃO conta no mês (ranking do mês e metas
+// individual/equipe do mês), mas continua contando no ano, no Desafio Holder e na Meta Anual da Empresa.
+// Aceita aspas retas (") e as curvas que o celular costuma colocar (“ ” „ « »).
+function isForaDoMes(nomeCliente){
+  const s = (nomeCliente||"").toString().trim();
+  return /^["“”„«»]/.test(s) && /["“”„«»]/.test(s.slice(1));
+}
 let currentSlide = 0;
 const SLIDE_COUNT = 7;
 const ROTATE_MS = 15000;
@@ -381,7 +389,9 @@ function processRows(rows){
     perYear[nome].count += 1;
     perYear[nome].vgv += valor;
 
-    if(lastMes === mesAtualNome){
+    // Fora do mês: cliente entre aspas, ou corretor oculto na CONFIG (fora da equipe) — só conta no ano/Desafio/Meta anual
+    const foraDoMes = isForaDoMes(r[NOME_COL_KEY]) || isOculto(nome);
+    if(lastMes === mesAtualNome && !foraDoMes){
       if(!perMonth[nome]) perMonth[nome] = {count:0, vgv:0};
       perMonth[nome].count += 1;
       perMonth[nome].vgv += valor;
@@ -437,7 +447,8 @@ const CONFIG_FIELDS = {
   "VOLUME MUSICA": ["musicVolume", "int"],
   "OCULTAR CORRETORES": ["ocultarCorretores", "text"]
 };
-// Corretores escondidos dos rankings (nomes separados por vírgula na aba CONFIG). As vendas deles continuam nos totais da empresa.
+// Corretores escondidos dos rankings (nomes separados por vírgula na aba CONFIG). As vendas deles continuam nos totais
+// do ano / Desafio / Meta anual da empresa, mas NÃO entram nas metas do mês (estão fora da equipe).
 function isOculto(nome){
   const lista = (CONFIG.ocultarCorretores||"").split(/[,;\/]| e /i).map(normKey).filter(Boolean);
   const n = normKey(nome);
@@ -484,6 +495,7 @@ async function fetchAndProcess(){
     const cols = resp.table.cols.map(c => (c.label||"").trim());
     // a coluna de mês pode vir com prefixo (ex: "VENDAS HOLDER 2026 MÊS") — acha a coluna certa pelo texto, não pelo nome exato
     MES_COL_KEY = cols.find(c => c.toUpperCase().includes("MÊS")) || cols.find(c => c.toUpperCase().includes("MES")) || "MÊS";
+    NOME_COL_KEY = cols.find(c => c.toUpperCase() === "NOME") || cols.find(c => c.toUpperCase().includes("NOME")) || "NOME";
     const rows = resp.table.rows.map(r=>{
       const o = {};
       cols.forEach((label,i)=>{
