@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Check-in Holder</title>
+<style>
+  :root{ --bg:#0E1416; --panel:#161F22; --panel-2:#1D2729; --line:#2A3538; --teal:#33C6B0; --teal-dim:#1B4A44;
+         --gold:#E3B341; --text:#F2F0EA; --text-dim:#8B9598; --danger:#D9654F; }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
+  .box{ max-width:440px; margin:0 auto; padding:28px 18px 40px; }
+  h1{ font-size:24px; margin:0 0 6px; }
+  .sub{ color:var(--text-dim); font-size:14px; margin-bottom:18px; line-height:1.4; }
+  .tag{ display:inline-block; background:var(--teal-dim); color:var(--teal); border-radius:999px; padding:4px 12px; font-size:12px; font-weight:bold; }
+  label{ display:block; font-size:13px; color:var(--text-dim); margin:14px 0 6px; }
+  select,input{ width:100%; padding:13px; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); font-size:16px; }
+  button{ width:100%; padding:15px; border:0; border-radius:10px; font-size:16px; font-weight:bold; margin-top:12px; cursor:pointer; }
+  button:disabled{ opacity:.5; }
+  .principal{ background:var(--teal); color:#082420; }
+  .secundario{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); }
+  .sair{ background:transparent; color:var(--danger); border:1px solid #5a2a22; }
+  .lembrar{ display:flex; gap:8px; align-items:center; font-size:13px; color:var(--text-dim); margin-top:10px; }
+  .lembrar input{ width:auto; }
+  #externo{ display:none; border-top:1px solid var(--line); margin-top:18px; padding-top:4px; }
+  .msg{ border-radius:10px; padding:14px; margin-top:16px; line-height:1.4; }
+  .msg.ok{ background:var(--teal-dim); } .msg.erro{ background:#4a1f19; } .msg.info{ background:var(--panel); }
+  .marca{ margin-top:28px; text-align:center; color:var(--text-dim); font-size:12px; letter-spacing:.15em; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Check-in Holder</h1>
+  <div class="sub" id="aviso"></div>
+
+  <label for="nome">Seu nome</label>
+  <select id="nome"><option value="">Carregando...</option></select>
+  <label for="pin">PIN</label>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="4 dígitos">
+  <div class="lembrar"><input type="checkbox" id="lembrar" checked> <span>Lembrar neste aparelho</span></div>
+
+  <div id="campoCodigo"><label for="codigo">Código que aparece na TV</label>
+  <input id="codigo" inputmode="numeric" maxlength="6" placeholder="6 dígitos"></div>
+
+  <button class="principal" id="btnCheckin">Fazer check-in</button>
+  <button class="secundario" id="btnExterno">Estou em atendimento externo</button>
+
+  <div id="externo">
+    <label for="local">Local do atendimento</label>
+    <input id="local" placeholder="Ex.: decorado Mood Tatuapé, cliente em Itaquera">
+    <label for="foto">Foto no local</label>
+    <input id="foto" type="file" accept="image/*" capture="environment">
+    <button class="principal" id="btnEnviarExterno">Registrar presença externa</button>
+  </div>
+
+  <button class="sair" id="btnSair">Encerrar meu dia</button>
+  <div id="resultado"></div>
+  <div class="marca">HOLDER IMÓVEIS</div>
+</div>
+
+<script>
+const ROLETA_URL = 'https://script.google.com/macros/s/AKfycbyRdrB01Ohg2OpEn1XcM1RyT4vnWCeOL5M-9q77EgkQrYewomS4r9qUTfzw0mROXDvy/exec';
+const $ = id => document.getElementById(id);
+const CODIGO = (new URLSearchParams(location.search).get('k') || '').replace(/\D/g, '').slice(0, 6);
+
+function guardar(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function ler(k){ try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } }
+function mostrar(tipo, texto){ $('resultado').className = 'msg ' + tipo; $('resultado').textContent = texto; }
+function travar(sim){ document.querySelectorAll('button').forEach(b => b.disabled = sim); }
+
+function jsonp(params){
+  return new Promise((ok, falha) => {
+    const cb = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const s = document.createElement('script');
+    const fim = () => { try{ delete window[cb]; }catch(e){} s.remove(); };
+    const t = setTimeout(() => { fim(); falha(new Error('tempo esgotado')); }, 20000);
+    window[cb] = d => { clearTimeout(t); fim(); ok(d); };
+    s.onerror = () => { clearTimeout(t); fim(); falha(new Error('sem conexão')); };
+    s.src = ROLETA_URL + '?' + new URLSearchParams({ ...params, callback: cb, _: Date.now() });
+    document.body.appendChild(s);
+  });
+}
+
+if (CODIGO) {
+  $('codigo').value = CODIGO; $('campoCodigo').style.display = 'none';
+  $('aviso').innerHTML = '<span class="tag">QR da TV lido</span>';
+} else {
+  $('aviso').textContent = 'No celular, escaneie o QR da TV. No notebook, digite o código que aparece nela.';
+}
+
+jsonp({ p: 'nomes' }).then(nomes => {
+  $('nome').innerHTML = '<option value="">Escolha</option>' + nomes.map(n => '<option>' + n + '</option>').join('');
+  $('nome').value = ler('roleta_nome'); $('pin').value = ler('roleta_pin');
+}).catch(() => mostrar('erro', 'Não consegui carregar a equipe. Confira a internet e recarregue a página.'));
+
+function reduzirFoto(arquivo){
+  return new Promise((ok, falha) => {
+    if (!arquivo) return ok('');
+    const img = new Image(), leitor = new FileReader();
+    leitor.onload = () => { img.src = leitor.result; };
+    img.onload = () => {
+      const k = Math.min(1, 1024 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      ok(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
+    };
+    img.onerror = falha; leitor.onerror = falha; leitor.readAsDataURL(arquivo);
+  });
+}
+
+async function enviar(tipo){
+  const d = { nome: $('nome').value, pin: $('pin').value.trim(), tipo: tipo, codigo: $('codigo').value.trim(), local: $('local').value.trim() };
+  if (!d.nome || !d.pin) return mostrar('erro', 'Escolha seu nome e digite seu PIN.');
+  if (tipo === 'Check-in' && d.codigo.length !== 6) return mostrar('erro', 'Digite o código de 6 dígitos que aparece na TV.');
+  if (tipo === 'Encerrar dia' && !confirm('Encerrar o dia e sair da roleta até amanhã?')) return;
+  if ($('lembrar').checked) { guardar('roleta_nome', d.nome); guardar('roleta_pin', d.pin); }
+
+  travar(true); mostrar('info', 'Enviando...');
+  try {
+    d.foto = tipo === 'Atendimento externo' ? await reduzirFoto($('foto').files[0]) : '';
+  } catch (e) { travar(false); return mostrar('erro', 'Não consegui ler a foto. Tente de novo.'); }
+
+  d.id = Date.now() + '-' + Math.floor(Math.random() * 1e9);
+  try {
+    await fetch(ROLETA_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+  } catch (e) { /* a resposta é lida abaixo */ }
+
+  for (let i = 0; i < 20; i++) {
+    try {
+      const r = await jsonp({ p: 'resultado', id: d.id });
+      if (!r.pendente) { travar(false); return mostrar(r.ok ? 'ok' : 'erro', r.msg); }
+    } catch (e) {}
+    await new Promise(ok => setTimeout(ok, 1500));
+  }
+  travar(false);
+  mostrar('erro', 'Não recebi a confirmação. Confira com a Cris se o check-in entrou antes de tentar de novo.');
+}
+
+$('btnCheckin').onclick = () => enviar('Check-in');
+$('btnExterno').onclick = () => { $('externo').style.display = 'block'; $('local').focus(); };
+$('btnEnviarExterno').onclick = () => enviar('Atendimento externo');
+$('btnSair').onclick = () => enviar('Encerrar dia');
+</script>
+</body>
+</html>
