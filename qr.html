@@ -19,7 +19,7 @@
 <body>
 <div class="card">
   <h1>Check-in Holder</h1>
-  <div class="sub">Escaneie com o celular · no notebook, digite o código</div>
+  <div class="sub">Escaneie com o celular · no notebook, digite este código (não é o PIN)</div>
   <div id="qr"></div>
   <div class="codigo" id="codigo">------</div>
   <div class="tempo" id="tempo"></div>
@@ -27,20 +27,18 @@
 <script>
 const ROLETA_URL = 'https://script.google.com/macros/s/AKfycbyRdrB01Ohg2OpEn1XcM1RyT4vnWCeOL5M-9q77EgkQrYewomS4r9qUTfzw0mROXDvy/exec';
 let qr = null, fim = 0;
-function atualizar(){
-  const cb = 'cb_' + Date.now(), s = document.createElement('script');
-  window[cb] = d => {
-    s.remove();
+async function atualizar(){
+  try {
+    const resp = await fetch(ROLETA_URL + '?p=painel&callback=cb&_=' + Date.now(), { credentials: 'omit', cache: 'no-store' });
+    const txt = await resp.text();
+    const d = JSON.parse(txt.slice(txt.indexOf('(') + 1, txt.lastIndexOf(')')));
     const el = document.getElementById('qr');
     if (!qr) qr = new QRCode(el, { width: 280, height: 280 });
     qr.clear(); qr.makeCode(d.qr.url);
     document.getElementById('codigo').textContent = d.qr.codigo;
     fim = Date.now() + d.qr.restanteMs;
     setTimeout(atualizar, Math.max(5000, d.qr.restanteMs + 1500));
-  };
-  s.onerror = () => { s.remove(); setTimeout(atualizar, 15000); };
-  s.src = ROLETA_URL + '?p=painel&callback=' + cb + '&_=' + Date.now();
-  document.body.appendChild(s);
+  } catch (e) { setTimeout(atualizar, 15000); }
 }
 setInterval(() => {
   const t = Math.max(0, Math.round((fim - Date.now()) / 1000));

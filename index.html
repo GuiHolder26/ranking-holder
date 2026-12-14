@@ -899,17 +899,14 @@ function minutosSP(){
   const h = +p.find(x=>x.type==='hour').value, m = +p.find(x=>x.type==='minute').value;
   return (h%24)*60 + m;
 }
-function fetchPainel(){
-  return new Promise((resolve)=>{
-    const cb = 'painelCb_' + Date.now();
-    const s = document.createElement('script');
-    const done = ()=>{ try{ delete window[cb]; }catch(e){} s.remove(); };
-    const t = setTimeout(()=>{ done(); resolve(PAINEL); }, 15000);
-    window[cb] = (d)=>{ clearTimeout(t); done(); PAINEL = d; if(d && d.qr) QR_FIM = Date.now() + d.qr.restanteMs; resolve(d); };
-    s.onerror = ()=>{ clearTimeout(t); done(); resolve(PAINEL); };
-    s.src = ROLETA_URL + '?p=painel&callback=' + cb + '&_=' + Date.now();
-    document.body.appendChild(s);
-  });
+async function fetchPainel(){
+  try{
+    const resp = await fetch(ROLETA_URL + '?p=painel&callback=cb&_=' + Date.now(), { credentials:'omit', cache:'no-store' });
+    const txt = await resp.text();
+    const d = JSON.parse(txt.slice(txt.indexOf('(')+1, txt.lastIndexOf(')')));
+    PAINEL = d; if(d && d.qr) QR_FIM = Date.now() + d.qr.restanteMs;
+  }catch(e){ /* mantém o último painel bom */ }
+  return PAINEL;
 }
 function mostraQr(){ return PAINEL && PAINEL.diaDeRoleta && minutosSP() < QR_SAI_DA_TV; }
 function mostraAero(){ return PAINEL && PAINEL.diaDeRoleta; }
@@ -930,7 +927,7 @@ function renderSlideQr(){
     <div class="slide-sub">Check-in até ${esc(d.limite||'10:40')} &middot; leads distribuídos às ${esc(d.distribuicao||'10:45')}</div>
     <div class="qr-wrap">
       <div class="qr-box"><div class="qr-img" id="tvQr"></div><div class="qr-code">${esc(d.qr?d.qr.codigo:'------')}</div>
-        <div class="qr-timer" id="qrTimer"></div><div class="qr-hint">Celular: escaneie o QR &middot; Notebook: digite o código</div></div>
+        <div class="qr-timer" id="qrTimer"></div><div class="qr-hint">Celular: escaneie o QR &middot; Notebook: digite este código</div></div>
       <div class="ck-list">${rows}</div>
     </div>`;
 }

@@ -37,10 +37,10 @@
   <label for="nome">Seu nome</label>
   <select id="nome"><option value="">Carregando...</option></select>
   <label for="pin">PIN</label>
-  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="4 dígitos">
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Seu PIN de 4 dígitos">
   <div class="lembrar"><input type="checkbox" id="lembrar" checked> <span>Lembrar neste aparelho</span></div>
 
-  <div id="campoCodigo"><label for="codigo">Código que aparece na TV</label>
+  <div id="campoCodigo"><label for="codigo">Código de 6 dígitos que aparece na TV</label>
   <input id="codigo" inputmode="numeric" maxlength="6" placeholder="6 dígitos"></div>
 
   <button class="principal" id="btnCheckin">Fazer check-in</button>
@@ -69,17 +69,17 @@ function ler(k){ try{ return localStorage.getItem(k) || ''; }catch(e){ return ''
 function mostrar(tipo, texto){ $('resultado').className = 'msg ' + tipo; $('resultado').textContent = texto; }
 function travar(sim){ document.querySelectorAll('button').forEach(b => b.disabled = sim); }
 
-function jsonp(params){
-  return new Promise((ok, falha) => {
-    const cb = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
-    const s = document.createElement('script');
-    const fim = () => { try{ delete window[cb]; }catch(e){} s.remove(); };
-    const t = setTimeout(() => { fim(); falha(new Error('tempo esgotado')); }, 20000);
-    window[cb] = d => { clearTimeout(t); fim(); ok(d); };
-    s.onerror = () => { clearTimeout(t); fim(); falha(new Error('sem conexão')); };
-    s.src = ROLETA_URL + '?' + new URLSearchParams({ ...params, callback: cb, _: Date.now() });
-    document.body.appendChild(s);
-  });
+// Busca sem enviar cookies do Google (evita o erro de quem tem conta Google logada no celular)
+async function jsonp(params){
+  const url = ROLETA_URL + '?' + new URLSearchParams({ ...params, callback: 'cb', _: Date.now() });
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const resp = await fetch(url, { credentials: 'omit', cache: 'no-store', signal: ctrl.signal });
+    const txt = await resp.text();
+    const ini = txt.indexOf('('), fim = txt.lastIndexOf(')');
+    if (ini < 0 || fim < ini) throw new Error('resposta inválida');
+    return JSON.parse(txt.slice(ini + 1, fim));
+  } finally { clearTimeout(t); }
 }
 
 if (CODIGO) {
@@ -123,7 +123,7 @@ async function enviar(tipo){
 
   d.id = Date.now() + '-' + Math.floor(Math.random() * 1e9);
   try {
-    await fetch(ROLETA_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+    await fetch(ROLETA_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
   } catch (e) { /* a resposta é lida abaixo */ }
 
   for (let i = 0; i < 20; i++) {
