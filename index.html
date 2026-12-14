@@ -155,6 +155,36 @@
   .alt .drive b{ color:var(--text); }
   .alt .rodape{ position:absolute; left:3em; right:3em; bottom:1.2em; display:flex; justify-content:space-between; color:var(--text-dim); font-size:1em; }
   .alt .rodape .marca{ font-family:'Oswald',sans-serif; letter-spacing:.25em; color:var(--text); }
+
+  /* ================= Roleta: check-in (QR) e aeroporto de leads ================= */
+  .qr-wrap{ flex:1; display:flex; align-items:center; justify-content:center; gap:64px; }
+  .qr-box{ display:flex; flex-direction:column; align-items:center; }
+  .qr-img{ background:#fff; padding:18px; border-radius:18px; }
+  .qr-code{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:54px; letter-spacing:12px; margin-top:20px; }
+  .qr-timer{ color:var(--text-dim); font-size:15px; margin-top:4px; }
+  .qr-hint{ color:var(--teal); font-size:16px; margin-top:14px; font-weight:600; }
+  .ck-list{ display:flex; flex-direction:column; gap:8px; width:460px; }
+  .ck-row{ display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 18px; }
+  .ck-name{ font-weight:600; font-size:18px; flex:1; }
+  .ck-state{ font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--text-dim); text-align:right; }
+  .ck-state.ok{ color:var(--teal); } .ck-state.late{ color:var(--gold); } .ck-state.off{ color:var(--danger); }
+  .aero-top{ display:flex; gap:28px; align-items:stretch; margin-bottom:22px; }
+  .aero-next{ background:linear-gradient(135deg,var(--teal-dim),var(--panel)); border:1px solid var(--teal); border-radius:14px; padding:16px 28px; min-width:380px; }
+  .aero-next small{ display:block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin-bottom:4px; }
+  .aero-next b{ font-family:'Oswald',sans-serif; font-size:46px; line-height:1.05; }
+  .aero-info{ display:flex; flex-direction:column; justify-content:center; gap:6px; color:var(--text-dim); font-size:16px; }
+  .aero-test{ display:inline-block; background:var(--gold-dim); color:var(--gold); border-radius:999px; padding:3px 12px; font-size:13px; font-weight:600; }
+  .board{ flex:1; display:flex; flex-direction:column; gap:7px; overflow:hidden; }
+  .board-row{ display:grid; grid-template-columns:70px 1.3fr 1.9fr 120px 130px; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 22px; font-size:19px; }
+  .board-row.head{ background:transparent; border:none; padding-top:0; padding-bottom:0; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); }
+  .board-row.next{ border-color:var(--teal); box-shadow:0 0 0 1px var(--teal) inset; }
+  .board-row.dim{ opacity:.55; }
+  .b-pos{ font-family:'Oswald',sans-serif; font-weight:700; font-size:24px; color:var(--teal); }
+  .b-name{ font-weight:700; }
+  .b-sit{ color:var(--text-dim); font-size:16px; }
+  .b-hora{ font-family:'IBM Plex Mono',monospace; font-size:16px; color:var(--text-dim); }
+  .b-leads{ font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; text-align:right; }
+  .aero-empty{ flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-dim); font-size:24px; }
 </style>
 </head>
 <body>
@@ -198,6 +228,7 @@
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const PHOTOS = {
   "Henrique": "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",
@@ -855,8 +886,99 @@ function renderAltSlide(s){
   </div>`;
 }
 
+
+// ================= Roleta: check-in (QR) e aeroporto de leads =================
+// Dados vêm do script da planilha "Roleta Holder" (App da Web). Atualiza a cada 30 s.
+const ROLETA_URL = 'https://script.google.com/macros/s/AKfycbyRdrB01Ohg2OpEn1XcM1RyT4vnWCeOL5M-9q77EgkQrYewomS4r9qUTfzw0mROXDvy/exec';
+const QR_FIXO_INICIO = 10*60+30, QR_FIXO_FIM = 10*60+50, QR_SAI_DA_TV = 11*60;
+let PAINEL = null, QR_FIM = 0;
+
+function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function minutosSP(){
+  const p = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const h = +p.find(x=>x.type==='hour').value, m = +p.find(x=>x.type==='minute').value;
+  return (h%24)*60 + m;
+}
+function fetchPainel(){
+  return new Promise((resolve)=>{
+    const cb = 'painelCb_' + Date.now();
+    const s = document.createElement('script');
+    const done = ()=>{ try{ delete window[cb]; }catch(e){} s.remove(); };
+    const t = setTimeout(()=>{ done(); resolve(PAINEL); }, 15000);
+    window[cb] = (d)=>{ clearTimeout(t); done(); PAINEL = d; if(d && d.qr) QR_FIM = Date.now() + d.qr.restanteMs; resolve(d); };
+    s.onerror = ()=>{ clearTimeout(t); done(); resolve(PAINEL); };
+    s.src = ROLETA_URL + '?p=painel&callback=' + cb + '&_=' + Date.now();
+    document.body.appendChild(s);
+  });
+}
+function mostraQr(){ return PAINEL && PAINEL.diaDeRoleta && minutosSP() < QR_SAI_DA_TV; }
+function mostraAero(){ return PAINEL && PAINEL.diaDeRoleta; }
+
+function estadoCheckin(p){
+  if(p.situacao==='Presente') return ['ok','✓ '+p.entrada];
+  if(p.situacao==='Atendimento externo') return ['ok','Externo · '+p.entrada];
+  if(p.situacao==='Atrasado (fim da fila)') return ['late','Atrasado · '+p.entrada];
+  if(p.situacao==='Sem check-in') return ['','Aguardando'];
+  if(p.situacao==='Penalidade') return ['off','Penalidade'+(p.entrada?' · '+p.entrada:'')];
+  return ['', p.situacao];
+}
+function renderSlideQr(){
+  const d = PAINEL || {}, todos = (d.fila||[]).concat(d.fora||[]);
+  const rows = todos.map(p=>{ const [c,t] = estadoCheckin(p); return `<div class="ck-row"><span class="ck-name">${esc(p.nome)}</span><span class="ck-state ${c}">${esc(t)}</span></div>`; }).join('');
+  return `
+    <h1 class="slide-title">Check-in da roleta</h1>
+    <div class="slide-sub">Check-in até ${esc(d.limite||'10:40')} &middot; leads distribuídos às ${esc(d.distribuicao||'10:45')}</div>
+    <div class="qr-wrap">
+      <div class="qr-box"><div class="qr-img" id="tvQr"></div><div class="qr-code">${esc(d.qr?d.qr.codigo:'------')}</div>
+        <div class="qr-timer" id="qrTimer"></div><div class="qr-hint">Celular: escaneie o QR &middot; Notebook: digite o código</div></div>
+      <div class="ck-list">${rows}</div>
+    </div>`;
+}
+function renderSlideAero(){
+  const d = PAINEL || {}, fila = d.fila||[], fora = d.fora||[];
+  const linha = (p, dim)=>`<div class="board-row ${p.nome===d.proximo?'next':''} ${dim?'dim':''}">
+      <span class="b-pos">${p.pos>0?p.pos+'º':'–'}</span><span class="b-name">${esc(p.nome)}</span>
+      <span class="b-sit">${esc(p.situacao)}${p.local?' · '+esc(p.local):''}</span>
+      <span class="b-hora">${esc(p.entrada||'')}</span><span class="b-leads">${p.leads||0}</span></div>`;
+  const board = fila.length || fora.length ? `<div class="board">
+      <div class="board-row head"><span>Fila</span><span>Corretor</span><span>Situação</span><span>Check-in</span><span style="text-align:right">Leads hoje</span></div>
+      ${fila.map(p=>linha(p,false)).join('')}${fora.map(p=>linha(p,true)).join('')}</div>`
+    : `<div class="aero-empty">Aguardando os check-ins de hoje</div>`;
+  return `
+    <h1 class="slide-title">Roleta de hoje</h1>
+    <div class="slide-sub">${esc(d.data||'')} &middot; atualizado às ${esc(d.agora||'')}</div>
+    <div class="aero-top">
+      <div class="aero-next"><small>Próximo da roleta</small><b>${esc(d.proximo||'—')}</b></div>
+      <div class="aero-info"><span>Check-in até ${esc(d.limite||'10:40')} &middot; distribuição a partir das ${esc(d.distribuicao||'10:45')}</span>
+        ${d.modo==='TESTE'?'<span><span class="aero-test">Modo teste: a roleta ainda é feita pela Cris</span></span>':''}</div>
+    </div>${board}`;
+}
+function desenharQr(){
+  const el = document.getElementById('tvQr');
+  if(!el || !PAINEL || !PAINEL.qr || typeof QRCode==='undefined') return;
+  el.innerHTML = '';
+  new QRCode(el, { text: PAINEL.qr.url, width: 300, height: 300 });
+}
+function atualizarRoleta(){
+  document.querySelectorAll('[data-roleta]').forEach(el=>{
+    el.innerHTML = el.dataset.roleta==='qr' ? renderSlideQr() : renderSlideAero();
+  });
+  desenharQr();
+}
+setInterval(()=>{
+  const el = document.getElementById('qrTimer'); if(!el) return;
+  const s = Math.max(0, Math.round((QR_FIM - Date.now())/1000));
+  el.textContent = 'Novo código em ' + Math.floor(s/60) + ':' + ('0'+(s%60)).slice(-2);
+  if(s===0 && QR_FIM) { QR_FIM = 0; fetchPainel().then(atualizarRoleta); }
+}, 1000);
+setInterval(()=>{ fetchPainel().then(atualizarRoleta); }, 30000);
+
 function renderAll(){
+  const roleta = [];
+  if(mostraQr()) roleta.push('qr');
+  if(mostraAero()) roleta.push('aero');
   const slides = [
+    ...roleta.map(k=> k==='qr' ? renderSlideQr() : renderSlideAero()),
     renderSlide1(),
     renderSlideDesafioCampeao(),
     renderSlideIndividualMensal(),
@@ -865,15 +987,24 @@ function renderAll(){
     renderSlideMeta3(),
     renderSlideAnualEmpresa()
   ];
-  const altStart = slides.length;
-  (ALT_SLIDES||[]).forEach(s=>{ try{ slides.push(renderAltSlide(s)); }catch(e){} });
+  // Slides de produtos (alternativas) desligados: os projetos agora ficam na página de produtos com o simulador.
   if(currentSlide >= slides.length) currentSlide = 0;
+  if(qrTravado()) currentSlide = 0;
   const display = document.getElementById('display');
-  display.innerHTML = slides.map((html,i)=>`<div class="slide ${i>=altStart?'alt-slide':''} ${i===currentSlide?'active':''}" data-i="${i}">${html}</div>`).join('');
+  display.innerHTML = slides.map((html,i)=>`<div class="slide ${i===currentSlide?'active':''}" data-i="${i}" ${i<roleta.length?`data-roleta="${roleta[i]}"`:''}>${html}</div>`).join('');
   const dots = document.getElementById('dots');
   dots.innerHTML = slides.map((_,i)=>`<div class="dot ${i===currentSlide?'active':''}"></div>`).join('');
+  desenharQr();
 }
+// Das 10:30 às 10:50 o slide do QR fica parado na tela (é o primeiro slide quando aparece).
+function qrTravado(){ const m = minutosSP(); return mostraQr() && m >= QR_FIXO_INICIO && m < QR_FIXO_FIM; }
 function nextSlide(){
+  if(qrTravado()){
+    currentSlide = 0;
+    document.querySelectorAll('.slide').forEach(s=> s.classList.toggle('active', +s.dataset.i === 0));
+    document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===0));
+    return;
+  }
   currentSlide = (currentSlide+1) % (document.querySelectorAll('.slide').length || SLIDE_COUNT);
   document.querySelectorAll('.slide').forEach(s=> s.classList.toggle('active', +s.dataset.i === currentSlide));
   document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===currentSlide));
@@ -916,7 +1047,7 @@ document.getElementById('saveBtn').onclick = async ()=>{
   applyMusicConfig();
 };
 
-async function refresh(){ loadConfig(); await fetchSheetConfig(); await fetchAndProcess(); try{ await fetchAlternativas(); }catch(e){} renderAll(); }
+async function refresh(){ loadConfig(); await fetchSheetConfig(); await fetchAndProcess(); await fetchPainel(); renderAll(); }
 
 (async function(){
   loadConfig();
