@@ -891,6 +891,9 @@ function renderAltSlide(s){
 // Dados vêm do script da planilha "Roleta Holder" (App da Web). Atualiza a cada 30 s.
 const ROLETA_URL = 'https://script.google.com/macros/s/AKfycbyRdrB01Ohg2OpEn1XcM1RyT4vnWCeOL5M-9q77EgkQrYewomS4r9qUTfzw0mROXDvy/exec';
 const QR_FIXO_INICIO = 10*60+30, QR_FIXO_FIM = 10*60+50, QR_SAI_DA_TV = 11*60;
+// Modo apresentação: até este horário a TV mostra só o QR e o aeroporto de leads (depois volta ao normal sozinha)
+const APRESENTACAO_ATE = Date.parse('2026-12-16T12:10:00-03:00');
+function emApresentacao(){ return Date.now() < APRESENTACAO_ATE; }
 let PAINEL = null, QR_FIM = 0;
 
 function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -908,7 +911,7 @@ async function fetchPainel(){
   }catch(e){ /* mantém o último painel bom */ }
   return PAINEL;
 }
-function mostraQr(){ return PAINEL && PAINEL.diaDeRoleta && minutosSP() < QR_SAI_DA_TV; }
+function mostraQr(){ return PAINEL && PAINEL.diaDeRoleta && (minutosSP() < QR_SAI_DA_TV || emApresentacao()); }
 function mostraAero(){ return PAINEL && PAINEL.diaDeRoleta; }
 
 function estadoCheckin(p){
@@ -942,7 +945,7 @@ function renderSlideAero(){
       ${fila.map(p=>linha(p,false)).join('')}${fora.map(p=>linha(p,true)).join('')}</div>`
     : `<div class="aero-empty">Aguardando os check-ins de hoje</div>`;
   return `
-    <h1 class="slide-title">Roleta de hoje</h1>
+    <h1 class="slide-title">Aeroporto de leads</h1>
     <div class="slide-sub">${esc(d.data||'')} &middot; atualizado às ${esc(d.agora||'')}</div>
     <div class="aero-top">
       <div class="aero-next"><small>Próximo da roleta</small><b>${esc(d.proximo||'—')}</b></div>
@@ -974,7 +977,7 @@ function renderAll(){
   const roleta = [];
   if(mostraQr()) roleta.push('qr');
   if(mostraAero()) roleta.push('aero');
-  const slides = [
+  let slides = [
     ...roleta.map(k=> k==='qr' ? renderSlideQr() : renderSlideAero()),
     renderSlide1(),
     renderSlideDesafioCampeao(),
@@ -984,6 +987,7 @@ function renderAll(){
     renderSlideMeta3(),
     renderSlideAnualEmpresa()
   ];
+  if(emApresentacao() && roleta.length) slides = slides.slice(0, roleta.length);
   // Slides de produtos (alternativas) desligados: os projetos agora ficam na página de produtos com o simulador.
   if(currentSlide >= slides.length) currentSlide = 0;
   if(qrTravado()) currentSlide = 0;
