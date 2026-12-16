@@ -1052,5 +1052,22 @@ async function refresh(){ loadConfig(); await fetchSheetConfig(); await fetchAnd
   setInterval(refresh, 60000);
 })();
 </script>
+<!-- Mantém a TV acesa: vídeo mudo de 1 pixel em loop + pedido de tela acesa (wake lock) -->
+<video id="manterAcesa" src="manter-acesa.mp4" muted loop autoplay playsinline
+  style="position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;"></video>
+<script>
+(function(){
+  const v = document.getElementById('manterAcesa');
+  const tocar = () => { try { const p = v.play(); if (p && p.catch) p.catch(()=>{}); } catch(e){} };
+  let trava = null;
+  async function pedirTelaAcesa(){
+    try { if ('wakeLock' in navigator && !trava) { trava = await navigator.wakeLock.request('screen'); trava.addEventListener('release', ()=>{ trava = null; }); } } catch(e){}
+  }
+  tocar(); pedirTelaAcesa();
+  document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) { tocar(); pedirTelaAcesa(); } });
+  ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, ()=>{ tocar(); pedirTelaAcesa(); }, { passive:true }));
+  setInterval(()=>{ if (v.paused) tocar(); pedirTelaAcesa(); }, 60000);
+})();
+</script>
 </body>
 </html>
